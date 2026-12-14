@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ===============================================================
+   EDITION 01 — CLEAN (default)
+   Neutral paper, graphite ink, one blue accent. Quiet texture.
+   =============================================================== */
+:root {
+  --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  --c-paper: #fafaf9;
+  --c-paper-2: #f1f1f0;
+  --c-card: #ffffff;
+  --c-ink: #18181b;
+  --c-violet: #2563eb;
+  --c-pink: #be185d;
+  --c-aqua: #0f766e;
+  --c-muted: #52525b;
+  --c-line: rgba(24, 24, 27, 0.13);
+  --c-line-strong: rgba(24, 24, 27, 0.35);
+
+  --ghost-blend: multiply;
+  --plate-blend: multiply;
+  --plate-opacity: 0.3;
+  --grain-opacity: 0.06;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --c-paper: #121316;
+  --c-paper-2: #0d0e10;
+  --c-card: #1a1c20;
+  --c-ink: #f4f4f5;
+  --c-violet: #60a5fa;
+  --c-pink: #f472b6;
+  --c-aqua: #2dd4bf;
+  --c-muted: #a1a1aa;
+  --c-line: rgba(244, 244, 245, 0.15);
+  --c-line-strong: rgba(244, 244, 245, 0.4);
+
+  --ghost-blend: screen;
+  --plate-blend: screen;
+  --plate-opacity: 0.3;
+  --grain-opacity: 0.08;
+  color-scheme: dark;
+}
+
+/* ===============================================================
+   EDITION 02 — MONOGRAPH (different layout + design)
+   Gallery white / near-black ink, burnt-orange accent,
+   Instrument Serif display, index-table compositions.
+   =============================================================== */
+:root[data-option="b"] {
+  --f-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --c-paper: #ffffff;
+  --c-paper-2: #efefec;
+  --c-card: #ffffff;
+  --c-ink: #0b0b0c;
+  --c-violet: #c2410c;
+  --c-pink: #9f1239;
+  --c-aqua: #155e75;
+  --c-muted: #5a5a5f;
+  --c-line: rgba(11, 11, 12, 0.16);
+  --c-line-strong: rgba(11, 11, 12, 0.5);
+
+  --ghost-blend: multiply;
+  --plate-blend: multiply;
+  --plate-opacity: 0.22;
+  --grain-opacity: 0.14;
+  color-scheme: light;
+}
+
+:root[data-option="b"][data-theme="dark"] {
+  --c-paper: #0c0c0d;
+  --c-paper-2: #141416;
+  --c-card: #161618;
+  --c-ink: #fafaf9;
+  --c-violet: #fb923c;
+  --c-pink: #fda4af;
+  --c-aqua: #67e8f9;
+  --c-muted: #a3a3a8;
+  --c-line: rgba(250, 250, 249, 0.17);
+  --c-line-strong: rgba(250, 250, 249, 0.45);
+
+  --ghost-blend: screen;
+  --plate-blend: screen;
+  --plate-opacity: 0.2;
+  --grain-opacity: 0.16;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-violet: var(--c-violet);
+  --color-pink: var(--c-pink);
+  --color-aqua: var(--c-aqua);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+
+  --font-display: var(--f-display);
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--c-paper);
+  }
+
+  body {
+    margin: 0;
+    background: var(--c-paper);
+    color: var(--c-ink);
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  /* Edition 02 sets its display face in a light serif weight. */
+  :root[data-option="b"] h1,
+  :root[data-option="b"] h2,
+  :root[data-option="b"] h3 {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  /* Every surface cross-fades when the ink flips — dark ↔ light. */
+  body *,
+  body *::before,
+  body *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.45s;
+    transition-timing-function: ease;
+  }
+
+  ::selection {
+    background: var(--c-pink);
+    color: var(--c-card);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-violet);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--c-paper-2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--c-violet);
+    border: 3px solid var(--c-paper-2);
+    border-radius: 99px;
+  }
+}
+
+/* ---------------- global riso grain + halftone ---------------- */
+.grain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+.halftone {
+  background-image: radial-gradient(currentColor 1px, transparent 1.1px);
+  background-size: 7px 7px;
+}
+/* Edition 01 stays clean: the dot screen is barely there. */
+:root[data-option="a"] .halftone {
+  opacity: 0.14;
+}
+/* Edition 02 leans into the print texture. */
+:root[data-option="b"] .halftone {
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+/* ---------------- misregistered display type ----------------
+   --gx/--gy = static off-register offset of the second ink pass.
+   --dx/--dy = live drift added by the pointer.                      */
+.riso {
+  position: relative;
+  z-index: 0;
+  color: var(--c-ink);
+  --gx: 4px;
+  --gy: 4px;
+  --dx: 0px;
+  --dy: 0px;
+}
+:root[data-option="a"] .riso {
+  --gx: 3px;
+  --gy: 3px;
+}
+:root[data-option="b"] .riso {
+  --gx: 7px;
+  --gy: 6px;
+}
+.riso::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--c-violet);
+  transform: translate3d(calc(var(--gx) + var(--dx)), calc(var(--gy) + var(--dy)), 0);
+  mix-blend-mode: var(--ghost-blend);
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+.riso-pink::before {
+  color: var(--c-pink);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.plate {
+  mix-blend-mode: var(--plate-blend);
+  opacity: var(--plate-opacity);
+}
+/* On newsprint the plate must glow, not wash out: darken it before screening. */
+[data-theme="dark"] .plate {
+  filter: brightness(0.42) saturate(1.15);
+}
+
+/* Edition 02: dotted leader rows, like a table of contents. */
+.leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--c-line-strong);
+  margin: 0 0.75rem;
+  transform: translateY(-0.25rem);
+}
+
+/* Edition 02 replaces the floating pill nav with the sidebar,
+   and pushes the header clear of it on large screens. */
+:root[data-option="b"] header nav[aria-label="Primary"] {
+  display: none;
+}
+@media (min-width: 1024px) {
+  :root[data-option="b"] header {
+    padding-left: 16rem;
+  }
+}
+
+/* ---------------- custom cursor ---------------- */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+@media (pointer: coarse) {
+  .cursor-layer {
+    display: none !important;
+  }
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
